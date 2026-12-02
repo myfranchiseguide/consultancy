@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Can Your Business Scale? | MYFranchiseGuide</title>
-<meta name="description" content="The 7M Business Growth Assessment. 21 questions, 5 minutes. Find out what is holding your business back before you add outlets, staff, franchisees or marketing spend." />
+<title>Franchise Growth Assessment | MYFranchiseGuide</title>
+<meta name="description" content="MYFranchiseGuide Business &amp; Franchise Growth Assessment. 21 questions, about 5 minutes. Find out whether your business is ready to franchise, scale or enter its next stage of growth." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
     font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
     padding:6px 10px;margin:0 0 18px;
   }
-  .eyebrow.red{background:var(--red)}
+  .eyebrow.red{background:var(--red);color:var(--white)}
   h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;margin:0;color:var(--black)}
   h1{font-size:clamp(40px,9vw,76px)}
   h2{font-size:clamp(26px,5.5vw,42px)}
@@ -85,6 +85,26 @@
   .m-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px;padding:0;list-style:none}
   .m-list li{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border:1.5px solid var(--black)}
   .m-list li::first-letter{color:var(--red)}
+  .parts{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:8px}
+  .parts li{display:grid;grid-template-columns:64px 1fr;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .parts b{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .parts span{font-size:15px;font-weight:700;color:var(--black)}
+  .parts em{display:block;font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+  .sent-note{font-size:14px;color:var(--blue);font-weight:600;margin:10px 0 0}
+  .report-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .report-meta{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .next-steps{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+  .print-link{display:none}
+  @media print{
+    @page{margin:14mm}
+    header .tag, #restartBtn, .no-print, footer, .help-grid{display:none !important}
+    .about{break-before:page}
+    .bridge, .result-header, .bars li{break-inside:avoid}
+    body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .shell{padding-bottom:0}
+    .print-link{display:block;font-size:13px;margin-top:10px}
+    .print-link a{color:var(--blue);font-weight:700;word-break:break-all}
+  }
   .fineprint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:18px}
 
   /* ---------- Quiz ---------- */
@@ -123,7 +143,7 @@
   .score small{display:block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
   .bars{margin:8px 0 26px;padding:0;list-style:none}
-  .bars li{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .bars li{display:grid;grid-template-columns:170px 1fr 44px;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
   .bar{height:10px;background:var(--line)}
   .bar > div{height:100%;background:var(--blue)}
   .bars li.weak .bar > div{background:var(--red)}
@@ -150,6 +170,7 @@
   }
   .portrait img{width:100%;height:100%;object-fit:cover;display:block}
   .about p{font-size:16px;color:#2a2f38;margin:14px 0 0}
+  .about .eyebrow{color:var(--white);font-size:11px;margin:0 0 18px}
   .creds{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0;list-style:none}
   .creds li{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;background:var(--soft-blue);color:var(--blue)}
   .help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
@@ -180,7 +201,7 @@
     .stat:nth-child(2){border-right:0}
     .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
     .result-header{flex-direction:column}
-    .bars li{grid-template-columns:96px 1fr 40px;font-size:12px}
+    .bars li{grid-template-columns:110px 1fr 40px;font-size:11px}
     .about-grid{grid-template-columns:1fr}
     .portrait{width:120px;height:140px;font-size:36px}
     .help-grid{grid-template-columns:1fr}
@@ -202,22 +223,26 @@
 
   <!-- ================= INTRO ================= -->
   <section id="intro">
-    <p class="eyebrow">The 7M Business Growth Assessment</p>
-    <h1>Can your business <span class="red">scale?</span></h1>
+    <p class="eyebrow">Business &amp; Franchise Growth Assessment</p>
+    <h1>Is your business ready to <span class="red">grow?</span></h1>
     <p class="intro-copy">
-      Most businesses don't fail to scale because of the market. They fail because
-      something inside wasn't ready. Find out what's holding yours back <strong>before</strong>
-      you add outlets, staff, franchisees or marketing spend.
+      Is your business ready to franchise, scale or enter its next stage of growth?
+      Answer 21 questions across five parts and get a personalised report showing
+      where you're strong, and what to fix <strong>before</strong> you grow.
     </p>
     <div class="stats">
-      <div class="stat"><b>7</b><span>Growth areas</span></div>
+      <div class="stat"><b>5</b><span>Parts</span></div>
       <div class="stat"><b>21</b><span>Questions</span></div>
       <div class="stat"><b>5</b><span>Minutes</span></div>
       <div class="stat"><b>1</b><span>Clear priority</span></div>
     </div>
-    <ul class="m-list" aria-label="The 7Ms">
-      <li>Market</li><li>Model</li><li>Money</li><li>Management</li><li>Marketing</li><li>Mechanics</li><li>Momentum</li>
-    </ul>
+    <ol class="parts" aria-label="The five parts">
+      <li><b>Part 1</b><span>Does it make money?<em>Commercial viability and unit economics</em></span></li>
+      <li><b>Part 2</b><span>Can someone else run it?<em>Replicability and founder independence</em></span></li>
+      <li><b>Part 3</b><span>Will it work elsewhere?<em>Market demand and expansion potential</em></span></li>
+      <li><b>Part 4</b><span>Is it worth paying royalties for?<em>Competitive advantage and buyer appeal</em></span></li>
+      <li><b>Part 5</b><span>Can you support the growth?<em>Franchise sales and organisational readiness</em></span></li>
+    </ol>
     <button class="btn" id="startBtn">Start the assessment →</button>
     <p class="fineprint">Answer based on how your business runs today, not where you hope it will be.</p>
   </section>
@@ -244,8 +269,8 @@
   <!-- ================= GATE ================= -->
   <section id="gate" class="hidden">
     <p class="eyebrow">Assessment complete</p>
-    <h2>Your result is <span class="red">ready.</span></h2>
-    <p class="intro-copy">Tell me where to send it, and I'll show you your 7M score and where to focus first.</p>
+    <h2>Your report is <span class="red">ready.</span></h2>
+    <p class="intro-copy">Where should I send your personalised Growth Readiness Report? You'll also see your score on the next screen.</p>
     <form id="gateForm" class="gate-form" novalidate>
       <label for="firstName">First name</label>
       <input id="firstName" name="first_name" required autocomplete="given-name" placeholder="Your first name" />
@@ -254,10 +279,10 @@
       <p class="gate-error hidden" id="gateError">Please enter your first name and a valid email.</p>
       <div class="actions">
         <button class="btn ghost" type="button" id="gateBack">Back</button>
-        <button class="btn" type="submit">See my result →</button>
+        <button class="btn" type="submit">Get my report →</button>
       </div>
     </form>
-    <p class="fineprint">No spam. Your answers stay private and are only used to send you your result and relevant follow-ups.</p>
+    <p class="fineprint">No spam. Your answers stay private and are only used to send you your report and relevant follow-ups.</p>
   </section>
 
   <!-- ================= RESULTS ================= -->
@@ -265,8 +290,10 @@
     <div class="result-header">
       <div>
         <p class="eyebrow red" id="resultEyebrow">Your growth readiness</p>
+        <p class="report-meta" id="reportMeta"></p>
         <h2 id="stage"></h2>
         <p class="result-summary" id="summary"></p>
+        <p class="sent-note hidden" id="sentNote"></p>
       </div>
       <div class="score">
         <div class="score-ring" id="scoreRing"><div class="score-value" id="scoreValue">0</div></div>
@@ -276,12 +303,17 @@
 
     <div id="warning"></div>
 
-    <h3 style="margin:26px 0 6px">Your 7M breakdown</h3>
+    <h3 style="margin:26px 0 6px">Your five-part breakdown</h3>
     <ul class="bars" id="bars"></ul>
 
     <div class="bridge">
       <p class="label">Where to focus first: <span id="weakName"></span></p>
       <p id="weakHook"></p>
+    </div>
+
+    <div class="next-steps no-print">
+      <button class="btn" id="printBtn" type="button">Save my report as PDF</button>
+      <a class="btn blue booking-link" href="#" target="_blank" rel="noopener">Book a call with Claudia</a>
     </div>
 
     <!-- ================= ABOUT CLAUDIA ================= -->
@@ -327,12 +359,15 @@
 
       <div class="call">
         <h3>Keen to explore if I can help?</h3>
-        <p>If you'd like to talk through your result and your expansion plans, you're welcome to book a discovery call with me.</p>
-        <a class="btn ghost booking-link" href="#" target="_blank" rel="noopener">Book a discovery call</a>
+        <p>If you'd like to talk through your report and your growth plans, you're welcome to book a call with me directly.</p>
+        <a class="btn ghost booking-link no-print" href="#" target="_blank" rel="noopener">Book a call with Claudia</a>
+        <p class="print-link">Book a call with Claudia: <a class="booking-link booking-text" href="#">link.asiafranchiseguide.com/widget/bookings/tfi-brand</a></p>
       </div>
     </div>
 
-    <button class="btn ghost" id="restartBtn" style="margin-top:26px">Retake assessment</button>
+    <div class="report-actions no-print">
+      <button class="btn ghost" id="restartBtn" type="button">Retake assessment</button>
+    </div>
     <p class="fineprint">This is an educational diagnostic, not a formal financial, legal or franchise audit.</p>
   </section>
 
@@ -348,57 +383,65 @@
 
 <script>
 /* ===== CONFIG ===== */
-const BOOKING_URL = "https://link.asiafranchiseguide.com/widget/bookings/business-expansion-discovery";
-// Paste your GoHighLevel inbound webhook URL (Automation > Workflow > Inbound Webhook trigger).
-// A Formspree endpoint also works. Leads are NOT saved until this is filled in.
+const BOOKING_URL = "https://link.asiafranchiseguide.com/widget/bookings/tfi-brand";
+// Notifies you of every completed assessment (Formspree).
 const LEAD_ENDPOINT = "https://formspree.io/f/xqpejdaa";
+// Optional: an automation webhook that emails the report to the respondent
+// (for example a GoHighLevel Workflow "Inbound Webhook" URL). Leave empty until set up.
+const REPORT_ENDPOINT = "";
 
 const choices = [
-  { label:"We are still figuring this out.", score:0 },
-  { label:"We do this in parts, but it is inconsistent.", score:1 },
-  { label:"We do this consistently, but it still relies on key people.", score:2 },
-  { label:"It is documented, measured and repeatable.", score:3 }
+  { label:"No, not yet.", score:0 },
+  { label:"Partly. Some of it, some of the time.", score:1 },
+  { label:"Mostly, with a few gaps.", score:2 },
+  { label:"Yes, and I could show the evidence.", score:3 }
+];
+
+const parts = [
+  {key:"p1", n:1, title:"Does it make money?", label:"Profitability", sub:"Commercial viability and unit economics"},
+  {key:"p2", n:2, title:"Can someone else run it?", label:"Replicability", sub:"Replicability and founder independence"},
+  {key:"p3", n:3, title:"Will it work elsewhere?", label:"Expansion potential", sub:"Market demand and expansion potential"},
+  {key:"p4", n:4, title:"Is it worth paying royalties for?", label:"Franchise appeal", sub:"Competitive advantage, franchise positioning and buyer appeal"},
+  {key:"p5", n:5, title:"Can you support the growth?", label:"Growth support", sub:"Franchise sales, organisational readiness and long-term sustainability"}
 ];
 
 const questions = [
-  {dimension:"Market", key:"market", text:"Can you clearly explain who your best customers are, what they value and what they would choose instead?", help:"Think beyond “everyone who likes our product.”"},
-  {dimension:"Market", key:"market", text:"How predictable is your demand from month to month?", help:"Consider repeat purchases, seasonality and how much revenue depends on luck."},
-  {dimension:"Market", key:"market", text:"Do you know why customers return, refer others or stop buying?", help:"Evidence is more useful than assumptions."},
+  {key:"p1", text:"Has your business been consistently profitable?", help:"Think over at least the last 12 months, not just your best months."},
+  {key:"p1", text:"Do you know how much profit a typical outlet makes after all operating costs?", help:"Include rent, wages, utilities, wastage and a fair salary for whoever runs it."},
+  {key:"p1", text:"Can an operator earn a worthwhile return after paying franchise fees, royalties and other costs?", help:"Your outlets don't pay royalties. A franchisee's outlet does."},
+  {key:"p1", text:"Do you know the total investment required and how long it may take an operator to recover that investment?", help:"Investors will ask for both numbers before anything else."},
 
-  {dimension:"Model", key:"model", text:"Can your value proposition be explained simply in one sentence?", help:"A clear model is easier to sell, train and replicate."},
-  {dimension:"Model", key:"model", text:"Does your current offer produce healthy margins after the full cost of delivery?", help:"Include staff time, wastage, overhead and owner effort."},
-  {dimension:"Model", key:"model", text:"Could the business work beyond your current location, channel or personal network?", help:"Separate a strong founder from a transferable business model."},
+  {key:"p2", text:"Can your business run successfully without you or your original team being involved every day?", help:"Founder involvement is fine. Founder dependence is the risk."},
+  {key:"p2", text:"Are your key operating processes documented and consistently followed?", help:"Written down, and actually used, not just known."},
+  {key:"p2", text:"Can someone without specialist experience be trained to operate the business successfully?", help:"Most franchisees are new to your industry."},
+  {key:"p2", text:"Do you know what makes some outlets perform better than others, and how to improve weaker ones?", help:"If you can't explain the difference, you can't teach it."},
 
-  {dimension:"Money", key:"money", text:"Do you know your true monthly business-level profit?", help:"Use actual numbers, not only sales or cash in the bank."},
-  {dimension:"Money", key:"money", text:"Do you understand your unit economics and payback period?", help:"This matters before adding stores, staff or franchisees."},
-  {dimension:"Money", key:"money", text:"Can you fund growth without starving the core business of cash?", help:"Growth that creates cash stress is not healthy growth."},
+  {key:"p3", text:"Is there enough demand for your product or service beyond your current locations?", help:"Evidence beats assumptions: sales, enquiries, tests."},
+  {key:"p3", text:"Can your business model remain profitable in locations with different rent, wages and customer demand?", help:"A new city can change every line of your P&L."},
+  {key:"p3", text:"Can you consistently deliver the same product, service and customer experience across different teams and locations?", help:"Consistency is what makes a brand worth buying into."},
+  {key:"p3", text:"Do you know what makes a good location and which markets are suitable for expansion?", help:"Site criteria you could hand to someone else."},
 
-  {dimension:"Management", key:"management", text:"If you were unavailable for 30 days, could the team operate the business without you?", help:"Founder involvement is not a weakness; founder dependence is a risk."},
-  {dimension:"Management", key:"management", text:"Are responsibilities and decision rights clear across the team?", help:"Look for ownership, not just job titles."},
-  {dimension:"Management", key:"management", text:"Can you recruit, train and retain the people needed for the next stage?", help:"A growth plan is also a people plan."},
+  {key:"p4", text:"Does your business offer an advantage that would be difficult for someone to build or copy independently?", help:"Brand, recipes, systems, supply or know-how."},
+  {key:"p4", text:"Can you clearly explain why someone should invest in your business instead of starting their own or choosing a competitor?", help:"In one or two sentences an investor would believe."},
+  {key:"p4", text:"Can potential investors easily find credible information about your business, its people and its performance?", help:"Website, media, reviews, founder profile, proof."},
+  {key:"p4", text:"Do you know what type of business partner is most likely to succeed with your model?", help:"Skills, capital, mindset and involvement."},
 
-  {dimension:"Marketing", key:"marketing", text:"Do you have reliable sources of qualified leads or customers?", help:"Consider repeatable channels, not one-off campaigns."},
-  {dimension:"Marketing", key:"marketing", text:"Do you track conversion from enquiry to purchase or partnership?", help:"If you cannot see the journey, you cannot improve it."},
-  {dimension:"Marketing", key:"marketing", text:"Is your positioning consistent across your team, content and sales conversations?", help:"The market should understand what you stand for."},
-
-  {dimension:"Mechanics", key:"mechanics", text:"Are the important operating processes documented clearly enough for someone else to follow?", help:"Recipes, service, ordering, quality and opening routines all count."},
-  {dimension:"Mechanics", key:"mechanics", text:"Can you control inventory, quality, wastage and customer experience consistently?", help:"Consistency is what makes growth transferable."},
-  {dimension:"Mechanics", key:"mechanics", text:"Do you use systems or technology to reduce manual work and improve visibility?", help:"The goal is not more tools; it is better control."},
-
-  {dimension:"Momentum", key:"momentum", text:"Do you have a clear 12–24 month growth priority?", help:"More growth is not the same as a clear direction."},
-  {dimension:"Momentum", key:"momentum", text:"Have you sequenced what must be fixed before the next expansion move?", help:"Timing and order matter."},
-  {dimension:"Momentum", key:"momentum", text:"Do you review experiments, decisions and growth results regularly?", help:"Momentum comes from learning, not just movement."}
+  {key:"p5", text:"Do you have a clear process for responding to, understanding and qualifying potential franchise buyers?", help:"Who replies, how fast, and what you ask."},
+  {key:"p5", text:"Do you have a system to track enquiries, follow up and guide buyers through their decisions?", help:"A CRM or pipeline, not a WhatsApp scroll."},
+  {key:"p5", text:"Do you have the people, resources and processes to train, launch and support new operators?", help:"Training, opening support and ongoing field support."},
+  {key:"p5", text:"Do you regularly monitor business performance, listen to operator feedback and improve the model?", help:"A rhythm of reviews, not one-off fixes."},
+  {key:"p5", text:"Can your organisation afford to support, innovate and grow the network without depending on constantly selling new franchises?", help:"Royalties and margins should fund support, not new sales."}
 ];
 
-// What the call solves, by weakest dimension
+const partByKey = Object.fromEntries(parts.map(p=>[p.key,p]));
+
+// Advice for the lowest-scoring part
 const hooks = {
-  market:"Before expanding, check whether your demand travels beyond your current location and customer base.",
-  model:"Separate what the business does from what you personally do. Only the first part can be replicated.",
-  money:"Get clear on unit economics and payback period. Investors and franchisees will ask for these first.",
-  management:"List the decisions that still route through you, and hand off the most frequent ones first.",
-  marketing:"Identify one lead channel you can repeat on demand, rather than relying on referrals.",
-  mechanics:"Document your core routines so a new team could run outlet #2 the way you run outlet #1.",
-  momentum:"Agree on what must be fixed before the next expansion move, and in what order."
+  p1:"Get clear on outlet-level profit, total investment and payback period. Investors will ask for these before anything else, and an operator must still earn a worthwhile return after your fees.",
+  p2:"Separate what the business does from what you personally do. Document the key processes and test whether someone new can run an outlet from them.",
+  p3:"Test demand beyond your current locations, and rebuild the outlet numbers for different rent, wages and customer spend before committing to a new market.",
+  p4:"Sharpen why an investor should choose you over going independent or picking a competitor, and make credible proof easy to find.",
+  p5:"Put the basics of franchise sales and support in place: a qualification process, a pipeline to track buyers, and the people to train and support new operators."
 };
 
 let current = 0;
@@ -419,7 +462,8 @@ function show(screen){
 
 function renderQuestion(){
   const q = questions[current];
-  $("dimension").textContent = q.dimension.toUpperCase();
+  const pt = partByKey[q.key];
+  $("dimension").textContent = `PART ${pt.n} · ${pt.title.toUpperCase()}`;
   $("progressText").textContent = `${current + 1} / ${questions.length}`;
   $("progressBar").style.width = `${((current + 1) / questions.length) * 100}%`;
   $("questionNumber").textContent = `Question ${String(current + 1).padStart(2,"0")}`;
@@ -450,57 +494,52 @@ function renderQuestion(){
   });
 
   nextBtn.disabled = answers[current] === null;
-  nextBtn.textContent = current === questions.length - 1 ? "See my result →" : "Next →";
+  nextBtn.textContent = current === questions.length - 1 ? "Get my report →" : "Next →";
   backBtn.textContent = current === 0 ? "Start over" : "Back";
 }
 
 function calculate(){
-  const dimensions = {};
-  questions.forEach((q, i)=>{
-    if(!dimensions[q.key]) dimensions[q.key] = {key:q.key, label:q.dimension, scores:[]};
-    dimensions[q.key].scores.push(answers[i] ?? 0);
-  });
+  const dims = {};
+  parts.forEach(p=>dims[p.key] = {key:p.key, label:p.label, title:p.title, n:p.n, scores:[]});
+  questions.forEach((q, i)=> dims[q.key].scores.push(answers[i] ?? 0));
 
-  const weights = {market:15, model:15, money:20, management:15, marketing:10, mechanics:15, momentum:10};
-
+  // Equal weight per part; Parts 1 and 2 also act as gates.
   let overall = 0;
-  Object.keys(dimensions).forEach(key=>{
-    const d = dimensions[key];
+  Object.values(dims).forEach(d=>{
     const avg = d.scores.reduce((a,b)=>a+b,0) / d.scores.length;
     d.percent = Math.round((avg / 3) * 100);
-    overall += (d.percent * weights[key]) / 100;
+    overall += d.percent / parts.length;
   });
   overall = Math.round(overall);
 
-  const moneyGate = dimensions.money.percent >= 50;
-  const mechanicsGate = dimensions.mechanics.percent >= 50;
-  const managementGate = dimensions.management.percent >= 50;
+  const profitGate = dims.p1.percent >= 50;
+  const runGate = dims.p2.percent >= 50;
 
   let stage, summary;
   if(overall < 40){
-    stage = "Still proving the model";
-    summary = "There may be real potential here, but demand, economics and repeatability aren't dependable enough yet for confident expansion.";
+    stage = "Build the foundation";
+    summary = "There may be real potential here, but the business isn't ready to franchise yet. Focus on dependable profit and on systems that work without you.";
   }else if(overall < 60){
-    stage = "Stabilise the foundation";
-    summary = "The business is running, but important parts still lean too heavily on you or remain inconsistent.";
-  }else if(overall < 80 || !moneyGate || !mechanicsGate || !managementGate){
-    stage = "Build the growth engine";
-    summary = "You have a stronger base. Now tighten the systems, economics and support model before expanding aggressively.";
+    stage = "Prove and document";
+    summary = "The business works, but key parts still depend on you or haven't been proven. Strengthen the numbers and write the system down before inviting others in.";
+  }else if(overall < 80 || !profitGate || !runGate){
+    stage = "Prepare to franchise";
+    summary = "You have a solid base. Close the gaps below before you offer your brand to investors, so the first operators succeed.";
   }else{
-    stage = "Scale with discipline";
-    summary = "Your business looks ready to explore growth, provided the next move is sequenced carefully and backed by the right people and systems.";
+    stage = "Ready to grow with partners";
+    summary = "Your business shows the signs of franchise readiness. The next step is a well-sequenced growth plan, the right legal set-up and the right first partners.";
   }
 
-  // weakest dimension; ties broken by weight (heavier = more urgent)
-  const ordered = Object.values(dimensions).sort((a,b)=> a.percent - b.percent || weights[b.key] - weights[a.key]);
-  return {dimensions, overall, stage, summary, moneyGate, mechanicsGate, managementGate, weakest: ordered[0]};
+  // Lowest part; ties go to the earlier part (fundamentals first)
+  const ordered = Object.values(dims).sort((a,b)=> a.percent - b.percent || a.n - b.n);
+  return {dimensions:dims, overall, stage, summary, profitGate, runGate, weakest: ordered[0]};
 }
 
 function bookingHref(r){
   const p = new URLSearchParams({
     utm_source:"growth-assessment",
     utm_medium:"quiz",
-    utm_campaign:"7m",
+    utm_campaign:"growth-assessment",
     utm_content:`${r.overall}-${r.weakest.key}`
   });
   if(lead.first_name) p.set("first_name", lead.first_name);
@@ -513,28 +552,32 @@ function renderResults(){
   lastResult = r;
   $("stage").textContent = r.stage;
   $("resultEyebrow").textContent = lead.first_name ? `${lead.first_name}, your growth readiness` : "Your growth readiness";
+  const today = new Date().toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"});
+  $("reportMeta").textContent = `Growth Readiness Report${lead.first_name ? " for " + lead.first_name : ""} · ${today}`;
   $("summary").textContent = r.summary;
   $("scoreValue").textContent = r.overall;
   $("scoreRing").style.setProperty("--score", `${r.overall}%`);
 
   const warnings = [];
-  if(!r.moneyGate) warnings.push("<b>Money:</b> confirm true profitability, cash flow and payback before adding complexity.");
-  if(!r.mechanicsGate) warnings.push("<b>Mechanics:</b> document and standardise the work before trying to duplicate it.");
-  if(!r.managementGate) warnings.push("<b>Management:</b> clarify ownership and build the team for the next stage.");
+  if(!r.profitGate) warnings.push("<b>Part 1, Does it make money?</b> Confirm dependable profit, outlet economics and payback before offering your brand to others.");
+  if(!r.runGate) warnings.push("<b>Part 2, Can someone else run it?</b> Reduce founder dependence and document the system before anyone else operates it.");
   $("warning").innerHTML = warnings.length
-    ? `<div class="warning"><strong>Before you scale</strong><ul>${warnings.map(w=>`<li>${w}</li>`).join("")}</ul></div>`
+    ? `<div class="warning"><strong>Before you franchise</strong><ul>${warnings.map(w=>`<li>${w}</li>`).join("")}</ul></div>`
     : "";
 
-  const order = ["market","model","money","management","marketing","mechanics","momentum"];
-  const lowest = Math.min(...order.map(k=>r.dimensions[k].percent));
-  $("bars").innerHTML = order.map(k=>{
-    const d = r.dimensions[k];
+  const lowest = Math.min(...parts.map(p=>r.dimensions[p.key].percent));
+  $("bars").innerHTML = parts.map(p=>{
+    const d = r.dimensions[p.key];
     const weak = d.percent < 50 || d.percent === lowest;
-    return `<li class="${weak ? "weak" : ""}"><span>${d.label}</span><div class="bar"><div style="width:${d.percent}%"></div></div><span>${d.percent}%</span></li>`;
+    return `<li class="${weak ? "weak" : ""}"><span>${p.n}. ${d.label}</span><div class="bar"><div style="width:${d.percent}%"></div></div><span>${d.percent}%</span></li>`;
   }).join("");
 
-  $("weakName").textContent = r.weakest.label;
+  $("weakName").textContent = `Part ${r.weakest.n}, ${r.weakest.title}`;
   $("weakHook").innerHTML = `<span class="hook">${r.weakest.label} scored ${r.weakest.percent}%.</span> ${hooks[r.weakest.key]}`;
+
+  const note = $("sentNote");
+  note.classList.toggle("hidden", !REPORT_ENDPOINT);
+  note.textContent = REPORT_ENDPOINT ? `A copy of this report is on its way to ${lead.email}.` : "";
 
   const href = bookingHref(r);
   document.querySelectorAll(".booking-link").forEach(a=>a.href = href);
@@ -560,6 +603,13 @@ backBtn.addEventListener("click", ()=>{
   else{ current--; renderQuestion(); }
 });
 
+$("printBtn").addEventListener("click", ()=>{
+  const original = document.title;
+  document.title = `Growth Readiness Report - ${lead.first_name || "MYFranchiseGuide"}`; // becomes the PDF file name
+  window.print();
+  setTimeout(()=>{ document.title = original; }, 1000);
+});
+
 $("restartBtn").addEventListener("click", ()=>{
   $("gateForm").reset();
   current = 0;
@@ -583,31 +633,57 @@ $("gateForm").addEventListener("submit", (e)=>{
   sendLead(lastResult);
 });
 
+function reportText(r, link){
+  const lines = [
+    `MYFranchiseGuide: Business & Franchise Growth Readiness Report`,
+    `Prepared for ${lead.first_name}`,
+    ``,
+    `Overall score: ${r.overall}/100`,
+    `Stage: ${r.stage}`,
+    r.summary,
+    ``,
+    `Your five-part breakdown:`,
+    ...parts.map(p=>`  Part ${p.n}. ${p.title} (${r.dimensions[p.key].label}): ${r.dimensions[p.key].percent}%`),
+    ``,
+    `Where to focus first: Part ${r.weakest.n}, ${r.weakest.title}`,
+    hooks[r.weakest.key],
+    ``,
+    `Want to talk it through? Book a call with Claudia: ${link}`
+  ];
+  return lines.join("\n");
+}
+
 function sendLead(r){
-  if(!LEAD_ENDPOINT){ console.warn("LEAD_ENDPOINT is empty: lead not saved."); return; }
+  const link = bookingHref(r);
   const payload = {
     first_name: lead.first_name,
     email: lead.email,
-    source: "7M Growth Assessment",
-    _subject: `7M result: ${lead.first_name}, ${r.overall}/100, weak in ${r.weakest.label}`,
+    source: "Franchise Growth Assessment",
+    _subject: `Growth assessment: ${lead.first_name}, ${r.overall}/100, focus on Part ${r.weakest.n}`,
     overall_score: r.overall,
     stage: r.stage,
-    weakest_area: r.weakest.label,
-    market: r.dimensions.market.percent,
-    model: r.dimensions.model.percent,
-    money: r.dimensions.money.percent,
-    management: r.dimensions.management.percent,
-    marketing: r.dimensions.marketing.percent,
-    mechanics: r.dimensions.mechanics.percent,
-    momentum: r.dimensions.momentum.percent,
+    summary: r.summary,
+    focus_part: `Part ${r.weakest.n}: ${r.weakest.title}`,
+    focus_advice: hooks[r.weakest.key],
+    focus_tag: `fga-focus-p${r.weakest.n}`,
+    part1_profitability: r.dimensions.p1.percent,
+    part2_replicability: r.dimensions.p2.percent,
+    part3_expansion: r.dimensions.p3.percent,
+    part4_franchise_appeal: r.dimensions.p4.percent,
+    part5_growth_support: r.dimensions.p5.percent,
+    answers: questions.map((q,i)=>`Q${i+1}: ${choices.find(c=>c.score===answers[i])?.label || "-"}`).join(" | "),
+    booking_link: link,
+    report_text: reportText(r, link),
     submitted_at: new Date().toISOString()
   };
-  // Fire-and-forget: the person sees their result immediately either way.
-  fetch(LEAD_ENDPOINT, {
-    method:"POST", keepalive:true,
-    headers:{"Content-Type":"application/json","Accept":"application/json"},
-    body:JSON.stringify(payload)
-  }).catch(err=>console.warn("Lead send failed", err));
+  // Fire-and-forget: the person sees their report immediately either way.
+  [LEAD_ENDPOINT, REPORT_ENDPOINT].filter(Boolean).forEach(url=>{
+    fetch(url, {
+      method:"POST", keepalive:true,
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(payload)
+    }).catch(err=>console.warn("Send failed", url, err));
+  });
 }
 </script>
 </body>
